@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OBSERVA · DIPRESEC Maipú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: repositorio técnico municipal; sobrio, crítico, legible para equipos de seguridad.
+   IDEA: una revista de análisis que se puede "abrir": cada concepto y cada experiencia se despliega.
+   PICTURE: infografías propias de cada número (enganche, series CEAD, Tu Voz en Maipú, simulador de resolución).
+   COLOUR and TYPE: identidad OBSERVA: azul DIPRESEC, magenta para la lectura propia, amarillo para Maipú; Space Grotesk + Inter.
+   LAYOUT: portada con índice; cada número en columna de lectura de 760px con bloques diferenciados por voz. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6fb,#11142a);--card:light-dark(#ffffff,#1a1f3d);--ink:light-dark(#1c2246,#e9ebf6);--soft:light-dark(#4a5275,#b3b9d6);
+--navy:#252c54;--line:light-dark(#dfe3f2,#2c3360);--mag:light-dark(#c8026f,#ff5cab);--magbg:light-dark(#fdeef6,#341a33);
+--yel:light-dark(#9a6500,#ffc94d);--yelbg:light-dark(#fff6e0,#2f2a18);--cy:light-dark(#0a6f86,#5fd8f2);--cybg:light-dark(#e4f8fc,#13303a);--exbg:light-dark(#eef0f8,#20264a);--lecbg:light-dark(#eceff9,#1f2547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.brand{font-family:'Space Grotesk','Inter Display',Inter,Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--mag)}a:focus-visible,button:focus-visible,dfn:focus-visible,summary:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.brand{font-size:24px;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none}
+.brand small{display:block;font:500 13px/1.2 Inter,sans-serif;color:#c9d0ec;letter-spacing:0}
+nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a:hover{background:#ffffff1a}nav.tabs a[aria-current=page]{background:#e60380}
+main{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(28px,5vw,64px) 0 32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin:14px 0 0}.meta b{color:var(--ink)}
+.read{max-width:780px}
+.sec{margin:44px 0 0}
+.sec>h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.sec h3{font-size:20px;margin:22px 0 8px}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.idx button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.idx button:hover{border-color:var(--mag)}
+.who{font-size:14px;color:var(--soft);margin:0 0 10px;line-height:1.9}.who .chip{margin-right:8px}
+.chip{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip.ex{background:var(--exbg);color:var(--ink)}.chip.le{background:var(--magbg);color:var(--mag)}.chip.mp{background:var(--yelbg);color:var(--yel)}.chip.cu{background:var(--cybg);color:var(--cy)}
+.ex-b{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.lec{background:var(--lecbg);border-radius:14px;padding:18px 22px;margin:14px 0}
+.frase{background:var(--magbg);border-radius:14px;padding:18px 22px}.frase h4{font-size:17px;margin:0 0 6px;color:var(--mag)}.frase p{margin:0}
+.num{font:700 .62em 'Space Grotesk','Inter Display',Inter,sans-serif;color:#e60380;margin-right:.55em;vertical-align:.18em}
+.terr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}.terr>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.terr h4{font-size:16px;margin-bottom:4px;color:var(--ink)}.terr p{margin:0}
+.flow .sec p,.flow .sec li,.frase p{text-align:justify;hyphens:auto}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{flex:none}
+.win{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:8px 0}.win>div{text-align:center}.win b{display:block;font:700 26px/1 'Space Grotesk','Inter Display',sans-serif}.win .w1{color:var(--mag)}.win small{font-size:13px;color:var(--soft)}.wl{height:6px;border-radius:3px;background:linear-gradient(90deg,#e60380,#252c54);position:relative}.wl span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.ndvi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}.ndvi h4{font-size:16px;margin-bottom:6px}.nbar{height:14px;border-radius:7px;background:linear-gradient(90deg,#3a6ea5 0%,#9aa3ad 30%,#d9c08a 45%,#b9d36b 62%,#3f9a3a 80%,#1f6b2a 100%)}.nlab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;font-size:13px;color:var(--soft)}.nlab b{display:block;color:var(--ink)}
+.dl{display:none;margin-top:12px;font-weight:600}.dl.on{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.nlab{grid-template-columns:repeat(2,minmax(0,1fr))}.wl span{white-space:normal;text-align:center}}
+.pband,.ponly-i{display:none}
+.lec h4,.mpb h4{font-size:17px;margin:0 0 6px}.lec h4{color:var(--mag)}
+.mpb{background:var(--yelbg);border-radius:14px;padding:18px 22px;margin:14px 0}.mpb h4{color:var(--yel)}
+.lec p,.mpb p,.ex-b p{margin:.4em 0}
+ul.cl{padding-left:1.2em;margin:.4em 0}ul.cl li{margin:.3em 0}
+dfn{font-style:normal;border-bottom:2px dotted var(--mag);cursor:help;font-weight:500}
+dfn:hover{background:var(--magbg)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.fig1{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fig1 b{display:block;font:700 clamp(26px,3vw,34px)/1 'Space Grotesk',sans-serif;color:var(--mag);margin-bottom:6px;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:8px}
+.steps b{display:block}.steps span{font-size:14px;color:var(--soft)}
+.hb{display:grid;gap:8px;margin:12px 0}
+.hb .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.hb .t{height:22px;background:var(--exbg);border-radius:6px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--navy);border-radius:6px}
+:root[data-theme=dark] .hb .t i{background:#7f8cd8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hb .t i{background:#7f8cd8}}
+.hb .t i.m{background:#e60380}.hb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:6px;height:190px;margin:18px 0 6px;padding-top:22px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.cols i{display:block;width:100%;background:var(--navy);border-radius:6px 6px 0 0}.cols i.p{opacity:.45}.cols i.m{background:#e60380}
+.cols em{font-style:normal;font-weight:700;margin-bottom:4px}.cols small{margin-top:4px;color:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:44px;list-style-position:inside}
+details>div{padding:0 18px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-within{transform:translateY(-3px);box-shadow:0 10px 24px #252c5422}
+.card h4{font-size:18px}.card .k{font-size:13px;color:var(--soft);font-weight:600}
+.card .take{font-size:14px;background:var(--yelbg);border-radius:8px;padding:8px 10px;margin-top:auto}
+.card a.go{font-weight:600;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--exbg);font-size:14px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.proj>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.proj h4{font-size:17px;margin-bottom:6px}.proj li{margin:.45em 0;font-size:15px}
+.qs{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;margin:16px 0}.qs h4{font-size:18px;margin-bottom:6px;color:#ffb71b}.qs li{margin:.4em 0}
+.src{font-size:14px;color:var(--soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}.src li{margin:.3em 0}
+.cover{border-radius:18px;background:var(--navy);color:#fff;padding:26px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover .n{font:700 clamp(64px,9vw,110px)/.9 'Space Grotesk',sans-serif;color:#e60380}
+.cover p{margin:0;color:#c9d0ec;font-size:15px}.cover h3{font-size:22px;color:#fff;margin-top:8px}
+.cover svg{position:absolute;right:-20px;top:-20px;width:200px;height:200px;opacity:.18}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.home-grid a{text-decoration:none}.home-grid a .cover{transition:transform .2s}.home-grid a:hover .cover{transform:translateY(-4px)}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.legend div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.simc{position:relative;width:100%;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#ccc}.simc canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.seg button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#pop{position:fixed;z-index:50;max-width:min(380px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px #0004;padding:16px 18px;display:none}
+#pop.on{display:block}#pop h5{font:700 18px 'Space Grotesk',sans-serif;margin:0 0 6px;color:var(--mag)}#pop p{margin:.3em 0;font-size:15px}#pop .s{font-size:13px;color:var(--soft)}
+#pop button{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer}
+@media(max-width:600px){#pop{left:8px!important;right:8px;bottom:8px;top:auto!important;max-width:none}}
+.gl-tools input{font:16px Inter,sans-serif;width:100%;max-width:420px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:16px 0}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.gl h4{font-size:17px;color:var(--mag);margin-bottom:4px}.gl p{margin:.2em 0;font-size:15px}.gl .s{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+footer{background:var(--navy);color:#c9d0ec;font-size:14px;padding:22px max(4vw,16px);text-align:center}
+@media(max-width:900px){.hero,.home-grid,.terr{grid-template-columns:1fr}.proj{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.brand small{display:none}.bar{padding-block:6px}.legend,.steps{grid-template-columns:1fr}.hb .r{grid-template-columns:minmax(0,1fr) 3.6em}.hb .r>span:first-child{grid-column:1/-1}nav.tabs{margin-left:0;width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+.cpts dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 18px;margin:10px 0}.cpts dl>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.cpts dt{font-weight:700;color:var(--mag)}.cpts dd{margin:0;font-size:15px}
+td.c{text-align:center;color:var(--mag);font-weight:700}
+.pmast,.sim4,.ponly{display:none}
+.sim4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sim4 figure{margin:0}.sim4 canvas{width:100%;aspect-ratio:3/2;border-radius:6px;display:block}.sim4 figcaption{font-size:9pt;color:var(--soft);margin-top:3px}
+@page{size:A4;margin:9mm 0 12mm}@page :first{margin-top:0}
+@media print{
+:root{color-scheme:light!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:9.5pt;background:#fff;line-height:1.42}
+header.top,.idx,footer,#pop,.seg,.simc,#res-txt,.hmain,.pmast{display:none!important}
+.noprint,.np{display:none!important}.ponly{display:block!important}.ponly-i{display:inline!important}
+main{padding:0 12mm;max-width:none}
+.pband{display:block!important;background:#252c54;color:#fff;margin:0 -12mm;padding:12px 12mm 12px}
+.pb-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;border-bottom:1px solid #ffffff59;padding-bottom:8px;margin-bottom:8px}
+.pb-logo{display:flex;align-items:center;gap:10px}.pb-name{font:700 25pt/1 'Space Grotesk','Inter Display',Inter,sans-serif;letter-spacing:3px}.pb-sub{font-size:8.5pt;color:#dfe3f5;margin-top:3px}
+.pb-meta{text-align:right;font-size:8pt;line-height:1.45;color:#dfe3f5;max-width:52%}.pb-meta b{color:#fff}.pb-n{font-weight:700;color:#ffb71b;letter-spacing:1.2px}
+.pband h1{font-size:19pt;color:#fff;line-height:1.12}
+.hero{display:block;padding:8px 0 0}.frase{padding:8px 12px;border-radius:8px}.frase h4{font-size:10.5pt;margin-bottom:2px}
+.flow{margin-top:4px}
+.read{max-width:none}.sec{margin-top:8px}
+.sec>h2{font-size:12pt;margin:0 0 5px;padding:0 0 3px;border-bottom:2px solid #e60380;break-after:avoid}
+.sec>h2:has(.num){background:#252c54;color:#fff;border:0;border-radius:6px;padding:5px 10px}.sec>h2 .num{color:#ffb71b;font-size:.8em}
+.sec{margin-top:14px}
+.prow{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:0 6mm;margin-top:4px}.prow>h3{grid-column:1/-1}.prow.solo{grid-template-columns:1fr}.prow.solo>.pR{display:none}.pR>.lec:first-child,.pL>*:first-child{margin-top:0}.pfull{margin:6px 0}
+.terr{grid-template-columns:1fr 1fr!important}.figs{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important}.sec h3{font-size:10.5pt;margin:7px 0 3px;break-after:avoid}
+.flow .sec p,.flow .sec li{text-align:justify;hyphens:auto}
+.who{font-size:8.3pt;line-height:1.6;margin-bottom:4px;break-after:avoid}.chip{font-size:7.5pt;padding:3px 6px}
+.lec,.mpb,.qs,.ex-b{padding:7px 10px;margin:6px 0;border-radius:8px}.lec h4,.mpb h4,.qs h4{font-size:10pt;margin-bottom:2px;break-after:avoid}
+.lec p,.mpb p,.ex-b p,ul.cl li{margin:.18em 0}p{margin:.35em 0}ul.cl{margin:.2em 0;padding-left:1.1em}
+
+.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.fig1{padding:5px 8px;border-radius:8px}.fig1 b{font-size:14pt;margin-bottom:2px}.fig1 span{font-size:8pt}
+.hb{gap:3px;margin:6px 0}.hb .r{grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:6px;font-size:8.3pt}.hb .t{height:10px}
+.cols{height:105px;margin:6px 0 2px;padding-top:14px;gap:3px}.cols div{font-size:7.5pt}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}.steps div{padding:5px 7px;border-radius:8px}.steps div::before{width:18px;height:18px;font-size:8pt;margin-bottom:2px}.steps span{font-size:8.3pt}
+.terr{grid-template-columns:1fr;gap:5px;margin:5px 0}.terr>div{padding:6px 9px;border-radius:8px}.terr h4{font-size:9.5pt}
+.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.card{padding:7px 9px;border-radius:8px;gap:2px}.card h4{font-size:10pt}.card .k,.card a.go{font-size:7.8pt}.cards .card p{font-size:8.5pt;margin:1px 0;text-align:left}.card .take{font-size:8.3pt;padding:4px 6px}.card:hover{transform:none;box-shadow:none}
+table{font-size:8.5pt;border-radius:6px}th,td{padding:3px 6px}th{font-size:8.3pt}
+.stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:3px 6px;border-bottom:1px solid var(--line)}.stack td::before{content:none}
+.proj{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}.proj>div{padding:7px 9px;border-radius:8px}.proj h4{font-size:10pt;margin-bottom:2px}.proj li{font-size:8.8pt;margin:.15em 0;text-align:left}
+.qs li{margin:.1em 0;font-size:8.8pt}
+details{border:0;background:none;margin:0}details>summary{list-style:none;padding:3px 0 1px;font-size:10pt;color:#252c54}details>summary::-webkit-details-marker{display:none}details>div{padding:0 0 4px}
+dfn{border-bottom:0;font-weight:600}
+.sim{padding:0;border:0;margin:5px 0;background:none}.sim4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.sim4 canvas{border-radius:4px}.sim4 figcaption{font-size:7.5pt;margin-top:1px}
+.cpts h2{font-size:11pt}.cpts dl{display:block;margin:2px 0;columns:2;column-gap:6mm}.pkeep{break-inside:avoid}.cpts dl>div{background:none;border:0;padding:0;margin:0 0 2.5px;break-inside:avoid}.cpts dt{display:inline;font-size:8.3pt}.cpts dt::after{content:': ';color:var(--ink)}.cpts dd{display:inline;font-size:8.3pt;margin:0}
+.src{font-size:8pt;margin-top:8px;padding-top:6px}.src ul{margin:2px 0;padding-left:1.1em}.src li{margin:.1em 0}
+.sec>h2+*,.sec h3+*{break-before:avoid}
+.card,.fig1,.steps div,.qs,tr,.proj>div,.hb .r,.cols,.sim4,.figs,.steps,.terr>div{break-inside:avoid}
+.lec,.frase{break-inside:avoid}.sec:has(.scroll)>h2,.sec:has(.scroll)>.who,.sec:has(.cards)>h2,.sec:has(.cards)>.who,.sec:has(.proj)>h2{column-span:all}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="20" width="7" height="14" rx="1.5" fill="#31ccec"/><rect x="14" y="11" width="7" height="23" rx="1.5" fill="#ffb71b"/><rect x="26" y="2" width="7" height="32" rx="1.5" fill="#e60380"/></svg><span>OBSERVA<small>Repositorio técnico · Depto. de Análisis y Gestión de Proyectos · DIPRESEC Maipú</small></span></a>
+<nav class="tabs" aria-label="Números">
+<a href="#inicio">Inicio</a><a href="#n01">N°01 Reclutamiento</a><a href="#n02">N°02 Prevención temprana</a><a href="#n03">N°03 Imágenes geoespaciales</a><a href="#glosario">Glosario</a>
+</nav></div></header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+<div class="hero">
+<div>
+<h1>Lo que aprendemos fuera, leído desde Maipú</h1>
+<p class="lead">OBSERVA reúne lo expuesto en las conferencias y talleres a los que asiste DIPRESEC y lo contrasta con la realidad de la comuna: qué dice la evidencia, qué ya hacemos, qué brechas vemos y qué vale la pena conversar.</p>
+<p class="meta"><span><b>Formato web</b> complementario a la edición PDF</span><span><b>3 números</b> · noviembre 2026</span></p>
+</div>
+<div class="ex-b">
+<h3 style="margin-top:0">Cómo leer cada número</h3>
+<p style="font-size:15px">Cada bloque indica quién habla. Lo que exponen otras instituciones no es una conclusión de DIPRESEC; nuestra lectura va aparte y se nota.</p>
+<p style="font-size:15px">Las palabras con <dfn data-k="observa">subrayado punteado</dfn> abren su definición. Los recuadros con flecha se despliegan.</p>
+</div>
+</div>
+<div class="legend">
+<div><span class="chip ex">Lo expuesto</span><p>Síntesis de lo presentado, con expositor e institución.</p></div>
+<div><span class="chip le">Lectura OBSERVA</span><p>Análisis propio del Departamento: preguntas, tensiones y límites de la evidencia.</p></div>
+<div><span class="chip mp">Maipú en perspectiva</span><p>Qué existe en la comuna, qué hacemos y qué falta.</p></div>
+<div><span class="chip cu">En curso</span><p>Líneas de trabajo que DIPRESEC ya está desarrollando.</p></div>
+</div>
+<div class="home-grid">
+<a href="#n01"><div class="cover"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="50" r="18" fill="#fff"/></svg><span class="n">01</span><div><p>4 nov 2026 · Centro UC Justicia y Sociedad</p><h3>Prevención del reclutamiento juvenil por bandas criminales</h3></div></div></a>
+<a href="#n02"><div class="cover"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="50" width="16" height="40" fill="#fff"/><rect x="42" y="30" width="16" height="60" fill="#fff"/><rect x="74" y="10" width="16" height="80" fill="#fff"/></svg><span class="n">02</span><div><p>12 nov 2026 · Paz Ciudadana y Casa de la Paz</p><h3>Llegar a tiempo: prevención temprana de la violencia</h3></div></div></a>
+<a href="#n03"><div class="cover"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff"><rect x="10" y="10" width="20" height="20"/><rect x="40" y="10" width="20" height="20"/><rect x="70" y="40" width="20" height="20"/><rect x="10" y="70" width="20" height="20"/><rect x="40" y="40" width="20" height="20"/></g></svg><span class="n">03</span><div><p>18 nov 2026 · Esri Chile, Centro Espacial Nacional</p><h3>Imágenes geoespaciales para problemáticas públicas</h3></div></div></a>
+</div>
+</section>
+
+<!-- ============ N01 ============ -->
+<section class="view" id="v-n01">
+<div class="hero">
+<div class="read hmain">
+<p class="chip ex">N°01 · 4 de noviembre de 2026</p>
+<h1 style="margin-top:12px">Prevención del reclutamiento juvenil por bandas criminales</h1>
+<p class="meta"><span><b>Organiza:</b> Centro de Estudios Justicia y Sociedad UC (Encuentros UC de Seguridad Pública)</span><span><b>Lugar:</b> Pontificia Universidad Católica de Chile</span><span><b>Asistió:</b> Francisca Catalán, abogada, Depto. de Gestión Interna</span><span><b>Edición:</b> Depto. de Análisis y Gestión de Proyectos</span></p>
+<a class="dl" href="pdf/OBSERVA_N01_Reclutamiento_juvenil_UC_04nov2026.pdf" download>Descargar la edición PDF</a>
+</div>
+<div class="frase">
+<h4>En una frase</h4>
+<p>El encuentro habló de «bandas», pero la evidencia presentada describe otra cosa: niños que entran al delito de a poco, con amigos del barrio y familiares, en la plaza, la cancha y la escuela. Es una gran oportunidad para focalizar nuestra atención en esos espacios y en lo que ocurre en ellos.</p>
+</div>
+</div>
+<div class="idx" data-for="n01"></div>
+<div class="flow">
+
+<div class="sec read" id="n01-s1">
+<h2>Resumen de la instancia</h2>
+<ul class="cl">
+<li>El estudio «Vidas Reclutables» describe el ingreso de niños, niñas y adolescentes al delito como un proceso <b>progresivo y relacional</b>, que empieza en promedio a los 11 años.</li>
+<li>Inciden factores acumulados: vulnerabilidad socioeconómica, cuidado familiar intermitente y desvinculación escolar.</li>
+<li>El conversatorio y el panel coincidieron en que el Estado llega <b>fragmentado</b> al territorio y que hay que intervenir en el <dfn data-k="enganche">enganche</dfn>, no solo después del delito.</li>
+</ul>
+</div>
+
+<div class="sec read" id="n01-s2">
+<h2><span class="num">01</span>El estudio «Vidas Reclutables»</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Catalina Droppelmann · directora del Centro de Estudios Justicia y Sociedad UC · con apoyo del Núcleo Milenio Complejidad Criminal y del Instituto Milenio <dfn data-k="viodemos">VIODEMOS</dfn></p>
+<p>La investigación estudia trayectorias ya consolidadas (jóvenes condenados), trayectorias en formación (niños bajo la edad de <dfn data-k="imputabilidad">imputabilidad</dfn>) y una comparación internacional que incluye mujeres, explotación sexual y trata. Distingue la <dfn data-k="pandilla">pandilla juvenil</dfn> del <dfn data-k="crimenorg">crimen organizado</dfn>, que en la discusión legislativa suelen tratarse como un mismo fenómeno.</p>
+<div class="figs">
+<div class="fig1"><b>11,2 años</b><span>edad promedio del primer delito</span></div>
+<div class="fig1"><b>14,1 años</b><span>edad promedio de la primera detención</span></div>
+<div class="fig1"><b>70,2%</b><span>creció viendo delinquir a familiares o vecinos</span></div>
+<div class="fig1"><b>8 de 10</b><span>ha pensado en dejar el delito</span></div>
+</div>
+<h3>¿Con quién cometen su primer delito?</h3>
+<div class="hb" id="hb-first"></div>
+<p class="np">El estudio identifica tres mecanismos de incorporación: <dfn data-k="aprendobs">aprendizaje observacional</dfn>, <dfn data-k="reclrel">reclutamiento relacional</dfn> y <dfn data-k="reclfun">reclutamiento funcional</dfn>. La puerta de entrada más común es la microventa de drogas, vivida como sociabilidad cotidiana más que como delito. Los adultos asignan a menores de 14 años roles periféricos por su bajo riesgo penal.</p>
+<aside class="lec">
+<h4>Lectura OBSERVA</h4>
+<p>Solo el 3% cometió su primer delito con una banda organizada; casi la mitad lo hizo con amigos del barrio. Si el problema se encuadra como «reclutamiento por bandas», la respuesta tiende a ser penal y policial. Si se encuadra como enganche entre pares en el barrio, la respuesta es también escolar, comunitaria y de espacio público.</p>
+<p>El uso de menores de 14 años por adultos alimenta el debate sobre bajar la edad de imputabilidad. El estudio recomienda no hacerlo. La pregunta para el análisis local es otra: ¿sabemos dónde y en qué horarios ocurre ese enganche en Maipú?</p>
+</aside>
+<h3>Cómo ocurre el enganche</h3>
+<div class="steps">
+<div><b>Observa</b><span>Pasa mucho tiempo en la plaza, la cancha o la feria, con poca supervisión adulta.</span></div>
+<div><b>Se junta</b><span>Comparte con el grupo de pares en esos espacios.</span></div>
+<div><b>Participa</b><span>Microtráfico, a veces dentro del colegio.</span></div>
+<div><b>Acompaña</b><span>Sale a delinquir con sus pares, en grupos de 4 a 6.</span></div>
+</div>
+<aside class="lec"><h4>Lectura OBSERVA: la ventana para llegar a tiempo</h4>
+<div class="win"><div><b class="w1">11,2</b><small>primer delito</small></div><div class="wl"><span>≈ 3 años sin contacto con el sistema</span></div><div><b class="w2">14,1</b><small>primera detención</small></div></div>
+<p>Entre el primer delito y la primera detención pasan en promedio unos tres años. Es el tiempo en que la prevención puede actuar antes de que intervenga el sistema penal, y en que el enganche ocurre en espacios que el análisis territorial ya observa.</p></aside>
+<p>Lo que hace «reclutable» una vida: <b>vulnerabilidad acumulada</b> (pobreza, exclusión, paso temprano al mundo adulto), <b>familia ambivalente</b> (cuidado intermitente, lealtad, transmisión intergeneracional) y <b>escuela como ancla frágil</b>. En una encuesta a jóvenes del sistema de justicia juvenil, el 82% no terminó la enseñanza media y el 64% fue expulsado alguna vez.</p>
+<h3>Diferencias territoriales</h3>
+<div class="terr">
+<div><h4>Norte: frontera y economía informal</h4><p>En Arica y Parinacota, Tarapacá y Antofagasta pesan la frontera, la movilidad de población y la economía informal. El delito se justifica como «moral proveedora», una forma de sostener al hogar. El estudio recomienda controlar mercados ilícitos, ferias y comercio informal.</p></div>
+<div><h4>Periferia de Santiago: respeto y poder</h4><p>El delito se asocia a respeto y poder; la violencia es performativa (se muestra, se exhibe) y se normaliza. La recomendación para la Región Metropolitana es trabajar en la escuela y en la mediación de conflictos entre pares.</p></div>
+</div>
+<div class="mpb">
+<h4>Maipú en perspectiva</h4>
+<p>La periferia metropolitana es el patrón más cercano a la comuna, aunque Maipú es grande y heterogéneo y no todos sus barrios comparten esta dinámica. Distinguirlos es tarea del análisis. En Maipú ya se trabaja con datos delictuales y de incivilidades diferenciando territorios y horarios, y ponderándolos para que reflejen la realidad con la mayor fidelidad posible. Esa contextualización territorial y delictual da un sustento más sólido a las decisiones; el desafío es seguir robusteciéndola de manera conjunta, según cada territorio, situación y contexto.</p>
+</div>
+<h3>Diferencias de género</h3>
+<p>En niñas y adolescentes mujeres no aparece reclutamiento delictivo directo, sino captación relacional ligada a la explotación sexual, con trauma complejo que a menudo se trata como trastorno conductual. Según la Defensoría de la Niñez, la tasa de víctimas aumentó 89% entre 2022 y 2024 (858 víctimas en 2024, 90% mujeres).</p>
+<aside class="lec"><h4>Lectura OBSERVA</h4><p>Esta dimensión casi no aparece en los registros delictuales porque no llega como denuncia. Requiere fuentes de protección de derechos y un enfoque de género explícito.</p></aside>
+</div>
+
+<div class="sec read" id="n01-s4">
+<h2><span class="num">02</span>Conversatorio: cómo prevenir el enganche desde los territorios</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>SPD (programa <dfn data-k="lazos">Lazos</dfn>), Proyecto Trama, UNICEF (marco <dfn data-k="inspire">INSPIRE</dfn>) y <dfn data-k="psi24">Programa de Seguridad Integrada 24 Horas</dfn></p>
+<p>La idea común: la oferta existe, pero llega por separado y tarde. Trama, por ejemplo, trabaja «cuando la escuela suelta», con jóvenes de 16 a 21 años en Maipú, Renca y Quinta Normal.</p>
+<div class="mpb">
+<h4>Maipú en perspectiva: ¿qué hay hoy en la comuna?</h4>
+<ul class="cl">
+<li><b>Proyecto Trama</b> trabaja con jóvenes desvinculados de la escuela.</li>
+<li><b>Lazos</b> opera con su componente de parentalidad positiva: en 2026 hizo charlas y acompañamiento a cuidadores en 25 establecimientos.</li>
+<li><b>Comunidad Crece</b> (SPD), programa barrial para prevenir delitos vinculados a niños, adolescentes y jóvenes, se instala en <b>Los Bosquinos</b> desde octubre de 2025 y en 2026 empezó a trabajar en dos colegios.</li>
+<li><b>SENDA Previene</b> trabajó en 18 establecimientos y el programa de <dfn data-k="ppvg">prevención de violencias de género</dfn> de SernamEG, en 3.</li>
+<li><b>Tu Voz</b> (Casa de la Paz y Paz Ciudadana) trabajó en 2026 con ocho colegios y la Escuela de las Artes de Maipú.</li>
+<li><b>Somos Barrio</b> en Villa San Luis IV (barrio Sol Poniente).</li>
+<li><b>24 Horas</b>: la SPD informa a los municipios sobre niños que llegan a un cuartel policial. La pregunta es qué circuito sigue esa información en la comuna.</li>
+</ul>
+</div>
+<aside class="lec">
+<h4>Lectura OBSERVA</h4>
+<p>El diagnóstico de fragmentación también invita a mirar hacia dentro: en la comuna conviven al menos seis programas que tocan a niños y jóvenes, con distintos financiamientos, plazos y criterios de entrada. Junto a la oferta escolar, es importante considerar la que ocurre fuera de la escuela, reconocer sus vacíos y aprovecharla de la manera más beneficiosa para niños, niñas y adolescentes.</p>
+<p class="np">Realidades parecidas sirven como referencia: Renca y Quinta Normal comparten Trama; La Florida, La Pintana y Huechuraba ejecutan Lazos como municipio proveedor, y Huechuraba advierte en su plan comunal lo difícil que es sostener intervenciones intensivas y de alto costo como la <dfn data-k="mst">Terapia Multisistémica</dfn>.</p>
+</aside>
+</div>
+
+<div class="sec" id="n01-s5">
+<h2><span class="num">03</span>Experiencias comparadas</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Presentadas durante la jornada<span class="np">. Cada tarjeta enlaza a una fuente para profundizar.</span></p>
+<div class="cards">
+<div class="card"><span class="k">Alemania · Renania del Norte-Westfalia</span><h4>Kurve kriegen</h4><p>Desde 2011, policía y pedagogos sociales trabajan con niños de 8 a 15 años detectados por la policía, con participación voluntaria. Una persona con trayectoria delictiva puede sumar 100 víctimas antes de los 25 años.</p><p class="take"><b>Para Maipú:</b> detección temprana con equipos mixtos y participación voluntaria de la familia.</p><a class="go" href="https://kurvekriegen.nrw.de" target="_blank" rel="noopener">Sitio de la iniciativa (en alemán)</a></div>
+<div class="card"><span class="k">Costa Rica · Ministerio de Justicia y Paz</span><h4>Centros Cívicos por la Paz</h4><p>Espacios en barrios con alta violencia que reúnen la oferta de varias instituciones para niños y jóvenes, en convenio con las municipalidades. Nacieron de un programa financiado por el BID (Ley 9025) y se sostienen hace más de una década.</p><p class="take"><b>Para Maipú:</b> una puerta territorial común para la oferta existente.</p><a class="go" href="https://www.mjp.go.cr" target="_blank" rel="noopener">Ministerio de Justicia y Paz</a></div>
+<div class="card"><span class="k">Brasil · Ministerio de Justicia</span><h4>PRONASCI Juventude</h4><p>Jóvenes de 15 a 24 años con vulnerabilidad agravada: 12 meses de formación con una beca mensual condicionada a la asistencia. Se expusieron 9.800 participantes y un diagnóstico que combina datos con escucha comunitaria.</p><p class="take"><b>Para Maipú:</b> combinar datos y escucha comunitaria al definir dónde y con quién intervenir.</p><a class="go" href="https://agenciagov.ebc.com.br/noticias/202506/pronasci-juventude-1500-jovens-serao-atendidos-no-rio-de-janeiro" target="_blank" rel="noopener">Nota oficial (en portugués)</a></div>
+</div>
+</div>
+
+<div class="sec read" id="n01-s6">
+<h2><span class="num">04</span>Panel de política pública</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Carolina Tohá (exministra del Interior), alcaldes de Paine y Lo Espejo, Gobierno Regional Metropolitano y Alejandra Luneke (VIODEMOS)</p>
+<p class="np">El reclutamiento se describió como un <b>proceso acumulativo de exclusiones</b>: donde el Estado llega fragmentado, los vacíos los ocupan redes delictivas. Se pidieron <b>diagnósticos situados</b> y articular la política social con la de seguridad.</p>
+<p class="ponly">El reclutamiento se describió como un proceso acumulativo de exclusiones: donde el Estado llega fragmentado, los vacíos los ocupan redes delictivas.</p>
+<aside class="lec"><h4>Lectura OBSERVA</h4><p>La articulación que se pide necesita datos compartidos entre niveles de gobierno y financiamiento estable, que no dependa de concursos anuales.</p></aside>
+</div>
+
+<div class="sec" id="n01-s7">
+<h2>Proyecciones para el análisis</h2>
+<div class="proj">
+<div><h4>Corto plazo</h4><ul class="cl">
+<li>Plazas, canchas y entornos escolares ya se analizan como unidades territoriales. <span class="chip cu">En curso</span> El desafío es sostener una priorización temática y adaptativa: según distintos enfoques, la realidad de cada territorio y entorno, y objetivos que cambian en el tiempo.</li>
+<li>Registrar factores de riesgo de niños y adolescentes en terreno, con temas reservados. <span class="chip cu">En curso</span></li></ul></div>
+<div><h4>Mediano plazo</h4><ul class="cl">
+<li>Acercarse a las direcciones municipales y entidades que ejecutan oferta para niñez y juventud, para conocerla mejor y aprovecharla en conjunto.</li>
+<li>Cruzar deserción y expulsiones escolares con datos delictuales y factores de riesgo.</li>
+<li>Desagregar los análisis por género y tramo etario.</li></ul></div>
+<div><h4>Largo plazo</h4><ul class="cl">
+<li>Un circuito local de alerta temprana entre escuela, salud, municipio y policías, con resguardo de datos.</li>
+<li>Seguir trayectorias territoriales en el tiempo, no solo coberturas.</li></ul></div>
+</div>
+<div class="qs"><h4>Para conversar en el equipo</h4><ul class="cl">
+<li>¿Quién recibe hoy en Maipú la información del programa 24 Horas y qué se hace con ella?</li>
+<li>¿En qué barrios coinciden espacios de enganche, deserción escolar y ausencia de oferta?</li>
+<li>¿Cómo incorporamos la explotación sexual de adolescentes, que no aparece en las denuncias?</li></ul></div>
+<p><span class="chip mp">Oportunidad</span> Talleres UC para equipos municipales: 5 municipios seleccionados y 2 becas de diplomado. Postulación desde la segunda quincena de diciembre.</p>
+</div>
+
+<div class="sec read cpts"></div>
+<div class="src read"><b>Fuentes y recursos</b><ul>
+<li>Minuta de la jornada, Francisca Catalán (Depto. de Gestión Interna).</li>
+<li><a href="https://justiciaysociedad.uc.cl/wp-content/uploads/2026/01/Informe-Reclutamiento_Etapa136-2.pdf" target="_blank" rel="noopener">Informe Etapa 1: Reclutamiento y participación de adolescentes en grupos criminales en Chile</a> (Centro UC Justicia y Sociedad).</li>
+<li class="np"><a href="https://www.emol.com/noticias/Nacional/2026/11/04/1216087/vidas-reclutables-estudio-ninos-crimen.html" target="_blank" rel="noopener">Cobertura del estudio «Vidas Reclutables»</a> (Emol, 4 nov 2026).</li>
+<li><a href="https://justiciaysociedad.uc.cl/" target="_blank" rel="noopener">Talleres UC para equipos municipales y becas de diplomado</a> (Centro de Estudios Justicia y Sociedad UC).</li>
+<li class="np"><a href="https://www.unicef.org/chile/informes/sistematizaci%C3%B3n-del-dise%C3%B1o-y-pilotaje-del-programa-preventivo-comunidad-crece" target="_blank" rel="noopener">Sistematización del programa Comunidad Crece</a> (UNICEF y SPD).</li>
+<li class="np"><a href="https://www.who.int/publications/i/item/inspire-seven-strategies-for-ending-violence-against-children" target="_blank" rel="noopener">INSPIRE: siete estrategias para poner fin a la violencia contra los niños</a> (OMS).</li>
+</ul></div>
+</div>
+</section>
+
+
+<!-- ============ N02 ============ -->
+<section class="view" id="v-n02">
+<div class="hero">
+<div class="read hmain">
+<p class="chip ex">N°02 · 12 de noviembre de 2026</p>
+<h1 style="margin-top:12px">Llegar a tiempo: evidencia para prevenir la violencia en la infancia y la adolescencia</h1>
+<p class="meta"><span><b>Organiza:</b> Fundación Paz Ciudadana y Fundación Casa de la Paz (XVII Conferencia Internacional)</span><span><b>Lugar:</b> Edificio Movistar, Providencia</span><span><b>Asistió:</b> Depto. de Análisis y Gestión de Proyectos</span></p>
+<a class="dl" href="pdf/OBSERVA_N02_Prevencion_temprana_12nov2026.pdf" download>Descargar la edición PDF</a>
+</div>
+<div class="frase"><h4>En una frase</h4><p>Hay acuerdo técnico en prevenir antes y focalizar. Maipú ya aplica parte de esa oferta en barrios y colegios; el desafío es seguir articulándola en una estrategia comunal que aproveche lo que existe.</p></div>
+</div>
+<div class="idx" data-for="n02"></div>
+<div class="flow">
+
+<div class="sec read" id="n02-s0">
+<h2>Resumen de la instancia</h2>
+<ul class="cl">
+<li>Los adolescentes pesan cada vez más en el delito registrado, sobre todo en delitos violentos, aunque el total de registros es menor que en 2018.</li>
+<li>Las experiencias adversas en la infancia se acumulan y en Chile son más frecuentes que en otros países comparados.</li>
+<li>La evidencia respalda una prevención temprana, focalizada, coordinada en el territorio y con medición de resultados.</li>
+</ul>
+</div>
+
+<div class="sec read" id="n02-s1">
+<h2><span class="num">01</span>Los adolescentes pesan más en el delito</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Martín Arrau · Ministro de Seguridad Pública · datos <dfn data-k="cead">CEAD</dfn></p>
+<p><b>De cada 100 <dfn data-k="victimario">victimarios</dfn> registrados, ¿cuántos son menores de 18 años?</b> Chile, enero a septiembre de cada año. Barras claras: años de pandemia.</p>
+<div class="cols" id="cols-cead" role="img" aria-label="Serie 2018 a 2026: 4,9; 4,3; 2,8; 2,4; 3,9; 4,3; 4,6; 4,8; 5,4"></div>
+<p>Entre enero y septiembre de 2026 hubo 3.926 registros de menores más que en 2025 (+17,5%). Los menores son el 24,4% de los victimarios de robos violentos y el 35,5% en robo violento de vehículos; el 96% tiene entre 14 y 17 años.</p>
+<aside class="lec"><h4>Lectura OBSERVA</h4>
+<p>CEAD cuenta <b>registros, no personas</b>: un mismo joven aparece tantas veces como hechos en que participa, y solo entra lo que llega a denuncia o detención. Parte del alza puede reflejar más detección, no solo más participación. La proporción sube, pero el volumen total sigue bajo 2018.</p>
+<p>La serie es nacional. Leerla en clave comunal requiere datos desagregados por edad, y aún existen limitantes de transparencia que no siempre permiten el análisis que se busca.</p></aside>
+</div>
+
+<div class="sec read" id="n02-s2">
+<h2><span class="num">02</span>Experiencias adversas en la infancia</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Karen Hughes · Public Health Wales · compara Inglaterra y Gales (más de 28.000 adultos) con un estudio chileno de 2.101 adultos (Santelices et al., 2024)</p>
+<p>Adultos que vivieron <b>cuatro o más</b> <dfn data-k="ace">experiencias adversas</dfn> antes de los 18 años:</p>
+<div class="hb" id="hb-ace"></div>
+<p>Las mayores diferencias están en violencia intrafamiliar (52% en Chile frente a 15%), separación de los padres (43% frente a 21%) y abuso físico (42% frente a 17%). Con cuatro o más adversidades, la probabilidad de <b>ejercer violencia se multiplica por 10</b>.</p>
+<aside class="lec"><h4>Lectura OBSERVA</h4><p>Las cifras no son estrictamente comparables, porque el estudio chileno suma negligencia, acoso escolar y violencia comunitaria. Aun así, la violencia intrafamiliar destaca. En terreno, las adversidades se ven como VIF, consumo en el hogar o desvinculación escolar; registrarlas como factores de riesgo, con resguardo, ya es parte del trabajo de DIPRESEC.</p></aside>
+</div>
+
+<div class="sec read" id="n02-s3">
+<h2><span class="num">03</span>La oferta de la Subsecretaría y lo que llega a Maipú</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Gonzalo Guerrero · Subsecretario de Prevención del Delito · Política Nacional de Seguridad Pública 2025–2031</p>
+<div class="scroll wide"><table class="stack">
+<thead><tr><th>Programa</th><th>Criterio o foco</th><th>En Maipú</th><th>Lectura</th></tr></thead>
+<tbody>
+<tr><td><dfn data-k="escudo">Escudo de Barrios</dfn></td><td>Barrios priorizados por homicidios, lesiones y tráfico</td><td>Polígono priorizado y ejecución destinada a la comuna</td><td>Oportunidad para articularlo con la oferta preventiva que ya existe en el polígono.</td></tr>
+<tr><td>Somos Barrio</td><td>Asociatividad y prevención comunitaria</td><td>Villa San Luis IV, Sol Poniente</td><td>Experiencia local útil para aprender qué funciona a escala barrial.</td></tr>
+<tr><td>Comunidad Crece</td><td>Delitos vinculados a niños, adolescentes y jóvenes</td><td>Los Bosquinos y dos colegios</td><td>Permite observar su efecto desde el inicio de la instalación.</td></tr>
+<tr><td>Lazos</td><td>Riesgo individual medido con <dfn data-k="asset">ASSET</dfn></td><td>Parentalidad positiva en 25 establecimientos (2026)</td><td>Su componente más intensivo exige una focalización precisa.</td></tr>
+</tbody></table></div>
+<aside class="lec"><h4>Lectura OBSERVA</h4>
+<p>La SPD destacó que en 2025 el 91% de quienes terminaron Terapia Multisistémica no tuvo nuevas detenciones. Es un resultado descriptivo de quienes completaron el programa, no una medición de impacto, que se conocerá en 2027. Según DIPRES, el costo por niño atendido ronda entre $1,6 y $1,8 millones, lo que refuerza la necesidad de focalizar bien.</p>
+<p>Más que sumar programas, importa saber cuáles llegan, a quién, con qué continuidad y con qué resultados, con criterios de selección transparentes y datos compartidos con el municipio.</p></aside>
+</div>
+
+<div class="sec read" id="n02-s4">
+<h2><span class="num">04</span>Tu Voz en Maipú</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Fundación Casa de la Paz y Fundación Paz Ciudadana, cofinanciado por la Unión Europea · jóvenes de 15 a 29 años en Maipú, Talca, Pelarco y Curicó, con evaluación externa en curso</p>
+<p>Sus aprendizajes: el vínculo va antes que el contenido, la intervención es gradual, los pares transforman más que los adultos y la metodología se ajusta en el camino.</p>
+<div class="mpb">
+<h4>Maipú en perspectiva: qué se hizo en la comuna en 2026</h4>
+<div class="figs">
+<div class="fig1"><b>9</b><span>espacios: 8 colegios y la Escuela de las Artes (ESAM)</span></div>
+<div class="fig1"><b>≈174</b><span>participaciones registradas</span></div>
+<div class="fig1"><b>3</b><span>líneas de trabajo</span></div>
+</div>
+<div class="hb np" id="hb-tuvoz"></div>
+<p class="who np">Participantes por actividad. Falta la jornada del Colegio Polivalente Patricio Mekis, programada para el 3 de diciembre. Información entregada por Casa de la Paz.</p>
+<ul class="cl">
+<li><b>Talleres en aula:</b> Colegio Oxford Maipú, 6 talleres de diálogo y resolución de conflictos con toda la enseñanza media (120 estudiantes).</li>
+<li><b>Proceso formativo:</b> ESAM, 4 jornadas con 16 jóvenes artistas e iniciativas comunitarias desde el arte.</li>
+<li><b>Centros de estudiantes:</b> liderazgo, incidencia y resolución de conflictos en 7 colegios.</li>
+</ul>
+</div>
+<aside class="lec"><h4>Lectura OBSERVA</h4>
+<ul class="cl">
+<li><b>Quiénes participan:</b> los ocho colegios son particulares subvencionados; ninguno de los establecimientos del <dfn data-k="slep">SLEP</dfn> Santa Corina participó. Conviene entender por qué antes de una nueva etapa.</li>
+<li><b>Tipo de prevención:</b> es <dfn data-k="universal">prevención universal</dfn>, con todo un curso o grupo. Fortalece la convivencia, aunque su efecto en violencia aún no está medido.</li>
+<li><b>Continuidad:</b> las actividades de 2026 cierran este año y su continuidad depende de nuevo financiamiento.</li>
+<li><b>Datos:</b> la información no viene desagregada por sexo ni por curso.</li>
+</ul></aside>
+</div>
+
+<div class="sec read" id="n02-s4b">
+<h2>La oferta preventiva en los colegios de Maipú</h2>
+<p class="who"><span class="chip mp">Maipú en perspectiva</span>Cruce del Depto. de Análisis con información de SENDA Previene, Lazos, Comunidad Crece, SernamEG y Casa de la Paz (2026)</p>
+<div class="figs">
+<div class="fig1"><b>39</b><span>establecimientos con al menos un programa en 2026</span></div>
+<div class="fig1"><b>16</b><span>reciben dos o más programas</span></div>
+<div class="fig1"><b>8</b><span>son públicos (SLEP); 24, particulares subvencionados</span></div>
+</div>
+<div class="hb" id="hb-prog"></div>
+<details class="noprint"><summary>Ver los 39 establecimientos y sus programas</summary><div class="scroll"><table id="t-ee"></table><p class="who" style="margin-top:8px">s/i: dependencia sin información en las planillas. Lazos incluye charlas de orientación y acompañamiento personalizado a cuidadores. SENDA incluye Continuo Preventivo, <dfn data-k="prepara2">PrePARA2</dfn> y parentalidad.</p></div></details>
+<aside class="lec"><h4>Lectura OBSERVA</h4>
+<ul class="cl">
+<li><b>Focalizar, no cubrir todo.</b> La mayoría de los establecimientos de la comuna no tiene programas, y el objetivo no es llegar a todos sino a los priorizados. La oferta ya está en SITMA y puede leerse junto a la priorización de establecimientos.</li>
+<li><b>Educación pública.</b> Solo 8 de los 39 son del SLEP Santa Corina, una relación que vale la pena fortalecer.</li>
+<li><b>Sostenibilidad.</b> Parte de la oferta depende de financiamientos anuales o concursables, lo que exige anticipar su continuidad.</li>
+</ul></aside>
+</div>
+
+<div class="sec read" id="n02-s5">
+<h2><span class="num">05</span>Trayectorias delictuales y desistimiento</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Centro UC Justicia y Sociedad y SPD · Fundación Paz Ciudadana · Fergus McNeill, Universidad de Glasgow</p>
+<p>El 60% de los menores que delinquen lo hace una sola vez, mientras el 82% de los 859 con trayectoria crónica persiste (8,7 ingresos promedio). Paz Ciudadana describió redes porosas entre jóvenes, actores locales y economías ilegales, más que bandas jerárquicas. McNeill planteó el <dfn data-k="desistimiento">desistimiento</dfn> en cuatro dimensiones: conducta, identidad, pertenencia y acceso real a oportunidades.</p>
+<aside class="lec"><h4>Lectura OBSERVA</h4><p>Si la mayoría delinque una sola vez, intervenir a todos con la misma intensidad puede estigmatizar más de lo que previene. El momento clave es el egreso: volver al mismo barrio y grupo de pares sin un adulto que acompañe. El programa de reinserción que ejecuta DIPRESEC y Lazos, que también puede incluir a jóvenes con detenciones o denuncias, son una base para articular ese acompañamiento.</p></aside>
+</div>
+
+<div class="sec" id="n02-s6">
+<h2><span class="num">06</span>Qué funciona: cómo leer la evidencia comparada</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Estudios presentados por la SPD</p>
+<div class="cards">
+<div class="card"><span class="k">Chicago, EE. UU. · Heller, 2014</span><h4>Empleo de verano con mentor</h4><p><b>−43%</b> en detenciones por delitos violentos en 16 meses, frente a jóvenes no sorteados para participar.</p><a class="go" href="https://doi.org/10.1126/science.1257809" target="_blank" rel="noopener">Ver estudio (Science)</a></div>
+<div class="card"><span class="k">Chicago, EE. UU. · Heller et al., 2017</span><h4>Terapia cognitivo-conductual en la escuela</h4><p><b>−45%</b> en detenciones por delitos violentos durante el programa «Becoming a Man».</p><a class="go" href="https://doi.org/10.1093/qje/qjw033" target="_blank" rel="noopener">Ver estudio (QJE)</a></div>
+<div class="card"><span class="k">Missouri, EE. UU. · Sawyer y Borduin, 2011</span><h4>Terapia Multisistémica</h4><p>Tras 22 años, reincidencia grave de <b>35%</b> con la terapia frente a <b>55%</b> con terapia individual.</p><a class="go" href="https://pubmed.ncbi.nlm.nih.gov/?term=Sawyer+Borduin+2011+multisystemic+therapy" target="_blank" rel="noopener">Buscar en PubMed</a></div>
+<div class="card"><span class="k">Medellín, Colombia · Cerdá et al., 2012</span><h4>Urbanismo social y Metrocable</h4><p>La caída de homicidios fue <b>66% mayor</b> en barrios intervenidos que en barrios similares sin intervención (no que bajaran un 66%).</p><a class="go" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3353133" target="_blank" rel="noopener">Ver estudio (AJE)</a></div>
+</div>
+<aside class="lec read"><h4>Lectura OBSERVA</h4><p>Estas intervenciones comparten focalización, un adulto que acompaña, trabajo con la familia y territorio, en contextos con alta capacidad institucional y evaluaciones rigurosas. Trasladarlas exige adaptación y medición local.</p></aside>
+</div>
+
+<div class="sec read" id="n02-s7">
+<h2><span class="num">07</span>Tres niveles de prevención</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Marco presentado por la SPD: <dfn data-k="primaria">primaria</dfn>, <dfn data-k="secundaria">secundaria</dfn> y <dfn data-k="terciaria">terciaria</dfn>, sobre los mismos barrios y familias</p>
+<div class="scroll wide"><table class="stack">
+<thead><tr><th>Nivel</th><th>Sobre qué actúa</th><th>En Maipú hoy</th><th>Oportunidades</th></tr></thead>
+<tbody>
+<tr><td><b>Primaria</b></td><td>El entorno y la población en general</td><td>Somos Barrio, televigilancia, 631 luminarias en Los Bosquinos (2025), Tu Voz, <dfn data-k="continuo">Continuo Preventivo</dfn> de SENDA, prevención de violencias de género (SernamEG)</td><td>Cruzar la inversión situacional con los datos de riesgo social.</td></tr>
+<tr><td><b>Secundaria</b></td><td>Niños en riesgo y sus familias</td><td>PrePARA2 (SENDA), parentalidad positiva de Lazos en 25 colegios, Comunidad Crece</td><td>Avanzar hacia criterios comunes de derivación y seguimiento entre programas.</td></tr>
+<tr><td><b>Terciaria</b></td><td>Jóvenes que delinquieron o egresan</td><td>Programa de reinserción de DIPRESEC; Lazos con jóvenes con detenciones o denuncias</td><td>Articular la reinserción con la oferta educativa y laboral.</td></tr>
+</tbody></table></div>
+<aside class="lec"><h4>Lectura OBSERVA</h4><p>Se planteó que «prevenir es coordinar». Coordinar también requiere capacidades: alguien en el territorio con mandato, datos y recursos estables. Sin eso, la coordinación se suma como una tarea más a equipos que ya ejecutan programas.</p></aside>
+</div>
+
+<div class="sec read" id="n02-s8">
+<h2><span class="num">08</span>Los desafíos planteados por el Ministro, leídos desde el municipio</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Martín Arrau, Ministro de Seguridad Pública</p>
+<div class="scroll wide"><table class="stack">
+<thead><tr><th>Desafío planteado</th><th>Lectura municipal</th></tr></thead>
+<tbody>
+<tr><td><b>Detectar antes</b>, con escuela, salud, municipio y policías como sistema</td><td>De acuerdo, con protocolos claros y recursos para los equipos locales que reciben los casos.</td></tr>
+<tr><td><b>Un solo registro</b> del menor en riesgo, con resguardo de datos</td><td>Necesario. Aún hay limitantes de transparencia y acceso a datos desagregados que no siempre permiten el análisis que se busca.</td></tr>
+<tr><td><b>Mismos barrios</b>: Lazos y Escudo de Barrios donde se concentra la violencia</td><td>Focalizar, sí, con criterios transparentes que también consideren factores de riesgo.</td></tr>
+<tr><td><b>Perseguir a quien recluta</b></td><td>Es tarea policial y fiscal; el aporte municipal es información territorial. El N°01 muestra que la banda organizada explica una parte menor del primer delito.</td></tr>
+<tr><td><b>Medir impacto</b> con trayectorias y no solo coberturas</td><td>De acuerdo. Requiere datos comunales y financiamiento para evaluar.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="sec" id="n02-s9">
+<h2>Proyecciones para el análisis</h2>
+<div class="proj">
+<div><h4>Corto plazo</h4><ul class="cl">
+<li>La oferta preventiva ya está en SITMA junto a la priorización de establecimientos. <span class="chip cu">En curso</span> Se adapta en el tiempo según la necesidad y la realidad de cada territorio y establecimiento.</li>
+<li>Pedir a los ejecutores datos desagregados por sexo, edad y curso.</li></ul></div>
+<div><h4>Mediano plazo</h4><ul class="cl">
+<li>Distinguir en cada diagnóstico la prevención universal de la focalizada.</li>
+<li>Articular la reinserción con Lazos y Comunidad Crece.</li></ul></div>
+<div><h4>Largo plazo</h4><ul class="cl">
+<li>Indicadores comunales de trayectoria, no solo de cobertura.</li>
+<li>Seguir aportando datos locales para mejorar la focalización y el financiamiento.</li></ul></div>
+</div>
+<div class="qs"><h4>Para conversar en el equipo</h4><ul class="cl">
+<li>¿Cómo acercamos la oferta preventiva a los establecimientos públicos priorizados?</li>
+<li>¿Qué criterios usaría Maipú para priorizar barrios en niñez y juventud?</li>
+<li>¿Cómo aprovechamos mejor la oferta que ya existe dentro y fuera de la escuela?</li></ul></div>
+</div>
+
+<div class="sec read cpts"></div>
+<div class="src read"><b>Fuentes y recursos</b><ul>
+<li><a href="https://youtube.com/live/UdZ1tEakSec" target="_blank" rel="noopener">Grabación de la conferencia</a> (YouTube).</li>
+<li>Presentaciones de la jornada (CEAD, SPD, Public Health Wales, Paz Ciudadana, F. McNeill, Casa de la Paz) · Santelices et al. (2024) · apuntes del equipo DIPRESEC.</li>
+<li>Información de programas en establecimientos 2026 (SENDA Previene, Lazos, Comunidad Crece, SernamEG y Casa de la Paz), consolidada por el Depto. de Análisis.</li>
+<li><a href="https://www.dipres.gob.cl/597/articles-275897_doc_pdf.pdf" target="_blank" rel="noopener">Ficha de evaluación del programa Lazos</a> (DIPRES).</li>
+<li><a href="https://media.municipalidadmaipu.cl/media/documentos/2025/12/17659132247835.pdf" target="_blank" rel="noopener">Plan Comunal de Seguridad Pública de Maipú 2026–2029</a>.</li>
+</ul></div>
+</div>
+</section>
+
+
+<!-- ============ N03 ============ -->
+<section class="view" id="v-n03">
+<div class="hero">
+<div class="read hmain">
+<p class="chip ex">N°03 · 18 de noviembre de 2026</p>
+<h1 style="margin-top:12px">Imágenes geoespaciales para analizar problemáticas públicas</h1>
+<p class="meta"><span><b>Organiza:</b> Esri Chile</span><span><b>Lugar:</b> Centro Espacial Nacional, Cerrillos</span><span><b>Asistió:</b> Depto. de Análisis y Gestión de Proyectos</span></p>
+<a class="dl" href="pdf/OBSERVA_N03_Imagenes_geoespaciales_18nov2026.pdf" download>Descargar la edición PDF</a>
+</div>
+<div class="frase"><h4>En una frase</h4><p>Una imagen satelital muestra cómo está físicamente el territorio: sitios eriazos, basura, abandono, arbolado. No muestra qué pasa ahí. Su valor para la seguridad aparece cuando se cruza con denuncias, terreno y percepción.</p></div>
+</div>
+<div class="idx" data-for="n03"></div>
+<div class="flow">
+
+<div class="sec read" id="n03-s1">
+<h2>Para empezar: ¿qué se ve en una imagen satelital?</h2>
+<p>Una <dfn data-k="imgsat">imagen satelital</dfn> es una fotografía del territorio tomada desde el espacio, hecha de píxeles. Lo que cada píxel cubre en el terreno es la <dfn data-k="resolucion">resolución espacial</dfn>. <span class="np">Prueba cómo cambia una misma manzana:</span><span class="ponly-i">Así cambia una misma manzana:</span></p>
+<div class="sim">
+<div class="seg" role="group" aria-label="Resolución" id="seg-res"></div>
+<div class="simc"><canvas id="cv" aria-label="Simulación de una manzana vista con distinta resolución"></canvas></div>
+<p id="res-txt" style="margin:10px 0 0"></p>
+<div class="sim4" id="sim4"></div>
+<p class="who np" style="margin-top:6px">Escena ilustrativa de 120 × 80 m: calle, casas, árboles, un auto, una cancha y un sitio eriazo.</p>
+</div>
+<p>Los satélites también registran luz invisible, como el <dfn data-k="nir">infrarrojo cercano</dfn>; cada rango es una <dfn data-k="banda">banda espectral</dfn>. Combinándolas se calcula el <dfn data-k="ndvi">NDVI</dfn>, que separa vegetación de suelo desnudo y permite detectar un eriazo.</p>
+<div class="ndvi"><h4>Cómo se lee el NDVI</h4><div class="nbar"></div><div class="nlab"><span><b>−1 a 0</b>agua</span><span><b>0 a 0,1</b>construido o pavimento</span><span><b>0,1 a 0,2</b>suelo desnudo, posible eriazo</span><span><b>0,2 a 0,5</b>pasto o vegetación rala</span><span><b>sobre 0,5</b>árboles o pasto regado</span></div></div>
+</div>
+
+<div class="sec read" id="n03-s2">
+<h2><span class="num">01</span>El Centro Espacial Nacional y su Geoportal</h2>
+<div>
+<p class="who"><span class="chip ex">Lo expuesto</span>Centro Espacial Nacional (FACh) y Esri Chile</p>
+<p>El CEN funciona en la Base Aérea de Cerrillos y opera los satélites del país. Su <dfn data-k="geoportal">Geoportal</dfn>, presentado el 7 de octubre de 2026, reúne imágenes del satélite nacional FASAT Charlie y de satélites comerciales para organismos públicos, investigadores y ciudadanía. Permite dibujar una zona, como el límite comunal, y ver qué imágenes la cubren, con su fecha, sensor y precio.</p>
+<p>El acceso depende de convenios con la FACh: algunas instituciones descargan sin costo y otras pagan por imagen. En la demostración, una imagen de alta resolución costaba entre US$12 y US$15.</p>
+</div>
+<aside class="lec"><h4>Lectura OBSERVA: ¿tenemos acceso?</h4><p>Hoy no hay un convenio confirmado entre la Municipalidad y el CEN, así que no podemos asumir acceso gratuito. El precio mostrado corresponde a la demostración y puede variar según el tipo de imagen. El paso concreto es consultar las condiciones con el CEN, con apoyo de los contactos de Esri Chile.</p></aside>
+</div>
+
+<div class="sec read" id="n03-s3">
+<h2>Qué imágenes tenemos a mano</h2>
+<p class="who"><span class="chip mp">Maipú en perspectiva</span>Fuentes disponibles hoy, de menor a mayor costo</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Fuente</th><th>Detalle</th><th>Costo</th><th>Sirve para</th></tr></thead>
+<tbody>
+<tr><td>Imagen satelital municipal</td><td>Cobertura comunal</td><td>Ya disponible</td><td>Base para revisar barrios priorizados</td></tr>
+<tr><td><dfn data-k="livingatlas">Living Atlas</dfn> · World Imagery en <dfn data-k="sitma">SITMA</dfn></td><td>Alta resolución en zonas urbanas, fecha variable</td><td>Incluida en <dfn data-k="agol">ArcGIS Online</dfn></td><td>Revisión visual de eriazos, techos, bordes de canal</td></tr>
+<tr><td>Sentinel-2 (Copernicus)</td><td>10 m, nueva imagen cada pocos días</td><td>Gratuita</td><td>NDVI y cambios en áreas grandes</td></tr>
+<tr><td>Landsat (USGS)</td><td>30 m, archivo desde los años 80</td><td>Gratuita</td><td>Cambios de largo plazo en la comuna</td></tr>
+<tr><td>Geoportal CEN y comerciales</td><td>Hasta 0,3 m</td><td>Convenio o pago por imagen</td><td>Detalle de autos, árboles o microbasurales</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="sec read" id="n03-s4">
+<h2><span class="num">02</span>Qué se puede detectar</h2>
+<p class="who"><span class="chip ex">Lo expuesto</span>Demostración de Esri Chile con <dfn data-k="dl">modelos de aprendizaje profundo</dfn> y <dfn data-k="cambios">detección de cambios</dfn></p>
+<p>El <dfn data-k="sig">SIG</dfn> clasifica la imagen y convierte lo detectado en polígonos (<dfn data-k="rastervector">de raster a vector</dfn>), que se pueden medir y cruzar con predios, colegios o delitos.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Condición del entorno</th><th>Cómo se reconoce</th><th>Imagen necesaria</th></tr></thead>
+<tbody>
+<tr><td>Sitios eriazos</td><td>Suelo sin vegetación ni techo (NDVI bajo)</td><td>Gratuita (Sentinel-2) o municipal</td></tr>
+<tr><td>Microbasurales</td><td>Manchas de residuos en eriazos y bordes de calle</td><td>Alta resolución</td></tr>
+<tr><td>Inmuebles abandonados</td><td>Techos dañados, cambios entre dos fechas</td><td>Alta resolución y terreno</td></tr>
+<tr><td>Arbolado que tapa luminarias</td><td>Copas sobre la calle cruzadas con el catastro de postes</td><td>Alta resolución más catastro</td></tr>
+<tr><td>Vehículos abandonados</td><td>Autos detenidos en el mismo lugar en varias fechas</td><td>0,3 a 0,5 m</td></tr>
+</tbody></table></div>
+<aside class="lec"><h4>Lectura OBSERVA</h4>
+<ul class="cl">
+<li><b>Lo que se ve no es lo que pasa.</b> Un eriazo en la imagen no indica si allí hay delitos o temor. El dato gana valor al cruzarse con denuncias, con la capa VES, con los registros de factores de riesgo y con lo que dicen los vecinos.</li>
+<li><b>Riesgo de estigmatizar.</b> Un barrio con más deterioro físico no es por eso más peligroso. Hay que evitar que el análisis convierta apariencia en sospecha.</li>
+<li><b>Privacidad.</b> A 0,3 m se ven patios y vehículos particulares. Conviene definir criterios de uso antes de trabajar con estas imágenes.</li>
+<li><b>Siempre validar en terreno</b> una muestra de lo detectado, con los equipos territoriales.</li>
+</ul></aside>
+</div>
+
+<div class="sec" id="n03-s5">
+<h2>Proyecciones para el análisis</h2>
+<div class="proj">
+<div><h4>Corto plazo</h4><ul class="cl">
+<li>Usar World Imagery e imagen municipal para revisar los barrios priorizados de las mesas barriales. <span class="chip cu">En curso</span> visor de mesas barriales en SITMA.</li>
+<li>Consultar al CEN las condiciones de acceso para municipios.</li></ul></div>
+<div><h4>Mediano plazo</h4><ul class="cl">
+<li>Piloto en un barrio: detectar eriazos con NDVI y validarlos en terreno.</li>
+<li>Sumar la capa de condiciones físicas a la focalización territorial. <span class="chip cu">En curso</span> cruce de SIED, Censo 2024 y RSH.</li></ul></div>
+<div><h4>Largo plazo</h4><ul class="cl">
+<li>Monitoreo periódico de cambios en el entorno, compartido con otras direcciones municipales (aseo, medio ambiente, alumbrado).</li>
+<li>Protocolo de uso y privacidad para imágenes de alta resolución.</li></ul></div>
+</div>
+<div class="qs"><h4>Para conversar en el equipo</h4><ul class="cl">
+<li>¿Qué problema concreto de un barrio priorizado resolvería mejor una imagen que una visita a terreno?</li>
+<li>¿Con qué otras direcciones municipales podríamos compartir el costo y el uso de imágenes?</li></ul></div>
+</div>
+
+<div class="sec read cpts"></div>
+<div class="src read"><b>Fuentes, plataformas y contactos</b><ul>
+<li>Workshop «Análisis de problemáticas públicas mediante el uso de imágenes geoespaciales», Esri Chile, Centro Espacial Nacional, 18 nov 2026. Esri enviará los videos del workshop: se sumarán aquí.</li>
+<li><a href="https://www.t13.cl/noticia/nacional/chile-avanza-sus-capacidades-espaciales-una-nueva-herramienta-7-10-2026" target="_blank" rel="noopener">Lanzamiento del Geoportal del Sistema Nacional Espacial</a> (T13, 7 oct 2026).</li>
+<li><a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Browser</a> (Sentinel-2, gratuito) · <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">USGS EarthExplorer</a> (Landsat, gratuito) · <a href="https://livingatlas.arcgis.com/" target="_blank" rel="noopener">ArcGIS Living Atlas</a>.</li>
+<li>Contactos Esri Chile: nmunoz@esri.cl · msaldias@esri.cl</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ============ GLOSARIO ============ -->
+<section class="view" id="v-glosario">
+<div class="sec read" style="margin-top:40px">
+<h1 style="font-size:clamp(32px,4vw,44px)">Glosario OBSERVA</h1>
+<p class="lead">Conceptos técnicos de los tres números, con su fuente. Escribe para filtrar.</p>
+<div class="gl-tools"><label for="q" class="who" style="display:block">Buscar concepto</label><input id="q" type="search" placeholder="Ej.: NDVI, desistimiento, Lazos"></div>
+</div>
+<div class="gl" id="gl"></div>
+</section>
+</main>
+
+<footer>Departamento de Análisis y Gestión de Proyectos · DIPRESEC · Municipalidad de Maipú · OBSERVA, repositorio técnico</footer>
+
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t"><button type="button" aria-label="Cerrar definición">×</button><h5 id="pop-t"></h5><p id="pop-d"></p><p class="s" id="pop-s"></p></div>
+
+<script>
+{
+const G={
+observa:{t:'Concepto con definición',d:'Así se ven los términos que tienen definición: al pasar el cursor o tocarlos se abre esta tarjeta. Todos están reunidos en la pestaña Glosario.',s:'OBSERVA'},
+enganche:{t:'Enganche',d:'Transición en que un niño o adolescente pasa de observar a participar en las actividades delictivas de su grupo de pares. Es gradual y relacional, no un acto único de reclutamiento.',s:'Vidas Reclutables, Centro UC Justicia y Sociedad',n:'N°01'},
+viodemos:{t:'VIODEMOS',d:'Instituto Milenio para la Investigación en Violencia y Democracia. Centro interdisciplinario que estudia cómo las violencias estatales y no estatales afectan la ciudadanía y la democracia en Chile.',s:'viodemos.cl',u:'https://viodemos.cl/',n:'N°01'},
+imputabilidad:{t:'Imputabilidad penal',d:'Capacidad de responder penalmente por un delito. En Chile la Ley 20.084 de responsabilidad penal adolescente la fija desde los 14 años; bajo esa edad, el niño es inimputable.',s:'Ley 20.084',u:'https://www.bcn.cl/leychile/consulta/listaresultadosimple?cadena=20084',n:'N°01'},
+esc:{t:'Explotación sexual de niños, niñas y adolescentes',d:'Uso de una persona menor de 18 años en actividades sexuales a cambio de dinero, bienes, protección u otra ventaja, para ella o para terceros. Es una vulneración grave de derechos, no una conducta del niño.',s:'Defensoría de la Niñez',n:'N°01'},
+pandilla:{t:'Pandilla juvenil',d:'Grupo juvenil ligado a un espacio público, cuya actividad ilegal forma parte de su identidad colectiva. Se diferencia del crimen organizado por su menor estructura, jerarquía y orientación económica.',s:'Vidas Reclutables',n:'N°01'},
+crimenorg:{t:'Crimen organizado',d:'Grupo estructurado que actúa de forma concertada y sostenida para cometer delitos graves con fines económicos. La Ley 21.577 de 2023 reforzó su persecución en Chile.',s:'Convención de Palermo · Ley 21.577',n:'N°01'},
+aprendobs:{t:'Aprendizaje observacional',d:'Mecanismo por el cual se aprende una conducta al verla en otros. En el estudio, el 70,2% de los jóvenes creció viendo delinquir a familiares o vecinos.',s:'Bandura · Vidas Reclutables',n:'N°01'},
+reclrel:{t:'Reclutamiento relacional',d:'Incorporación al delito por invitación de amigos o parientes, sin coerción ni estructura formal.',s:'Vidas Reclutables',n:'N°01'},
+reclfun:{t:'Reclutamiento funcional',d:'Ingreso voluntario a un grupo con roles definidos y cierta jerarquía, donde el joven cumple una función específica.',s:'Vidas Reclutables',n:'N°01'},
+lazos:{t:'Programa Lazos (SPD)',d:'Oferta de la Subsecretaría de Prevención del Delito para niños y adolescentes de 10 a 17 años con conductas transgresoras. Mide el riesgo y deriva a orientación parental, parentalidad positiva (Triple P) o Terapia Multisistémica. Lo ejecutan municipios con transferencia de recursos.',s:'SPD',u:'https://lazos.spd.gov.cl/',n:'N°01 · N°02'},
+inspire:{t:'INSPIRE',d:'Marco de la OMS, UNICEF y otros organismos con siete estrategias contra la violencia hacia la niñez: leyes, normas sociales, entornos seguros, apoyo a cuidadores, ingresos, servicios de respuesta y educación.',s:'OMS, 2016',u:'https://www.who.int/publications/i/item/inspire-seven-strategies-for-ending-violence-against-children',n:'N°01'},
+psi24:{t:'Programa de Seguridad Integrada 24 Horas',d:'Sistema que informa a los municipios sobre niños y adolescentes que ingresan a una unidad policial como vulnerados, infractores o inimputables, para activar una respuesta local. Según lo expuesto, llega a 302 municipios.',s:'SPD y Carabineros',n:'N°01'},
+mst:{t:'Terapia Multisistémica (MST)',d:'Intervención familiar intensiva en el hogar, con disponibilidad 24/7, que trabaja con la familia, la escuela y los pares de adolescentes de alto riesgo. Es un modelo licenciado (MST Services) y de alto costo.',s:'SPD · DIPRES',n:'N°01 · N°02'},
+cead:{t:'CEAD',d:'Centro de Estudios y Análisis del Delito, del Ministerio de Seguridad Pública. Publica estadísticas de casos policiales, denuncias, detenciones y victimarios a partir de registros de Carabineros y PDI.',s:'Ministerio de Seguridad Pública',n:'N°02'},
+victimario:{t:'Victimario',d:'Persona registrada por Carabineros o PDI como presunta autora de un delito. Es un registro policial, no una condena, y una persona puede aparecer varias veces.',s:'CEAD',n:'N°02'},
+ace:{t:'Experiencias adversas en la infancia (ACE)',d:'Maltrato, negligencia o disfunción en el hogar antes de los 18 años: abuso, violencia intrafamiliar, consumo, enfermedad mental o encarcelamiento de un familiar. Su efecto es acumulativo.',s:'Felitti et al. (1998) · Public Health Wales',n:'N°02'},
+escudo:{t:'Escudo de Barrios',d:'Plan del Ministerio de Seguridad Pública que interviene barrios priorizados por gravedad y frecuencia de delitos (homicidios, lesiones, tráfico) con presencia policial, recuperación de espacios y oferta de varios ministerios.',s:'Ministerio de Seguridad Pública, 2026',n:'N°02'},
+asset:{t:'ASSET',d:'Instrumento estandarizado de evaluación del riesgo de reincidencia en adolescentes, originado en el sistema de justicia juvenil del Reino Unido. Lazos lo usa para definir la intensidad de la intervención.',s:'Youth Justice Board · SPD',n:'N°01 · N°02'},
+universal:{t:'Prevención universal y focalizada',d:'La universal se dirige a toda una población o grupo (un curso completo) sin seleccionar por riesgo. La focalizada se dirige a personas o grupos con mayor exposición a factores de riesgo.',s:'Marco de prevención social',n:'N°02'},
+desistimiento:{t:'Desistimiento',d:'Proceso gradual y no lineal de reducir y abandonar la conducta delictiva. Implica cambios en la conducta, la identidad, la pertenencia y el acceso a oportunidades.',s:'F. McNeill, Universidad de Glasgow',n:'N°02'},
+primaria:{t:'Prevención primaria',d:'Actúa sobre el entorno o la población general antes de que aparezca el problema, sin seleccionar personas: diseño urbano, iluminación, programas en colegios.',s:'Marco SPD',n:'N°02'},
+secundaria:{t:'Prevención secundaria',d:'Actúa sobre personas o grupos en riesgo antes de que se consolide una trayectoria delictiva.',s:'Marco SPD',n:'N°02'},
+terciaria:{t:'Prevención terciaria',d:'Actúa sobre quienes ya cometieron delitos para evitar la reincidencia: reinserción educativa, laboral y social.',s:'Marco SPD',n:'N°02'},
+imgsat:{t:'Imagen satelital',d:'Registro del territorio tomado por un sensor a bordo de un satélite. Además de la luz visible, puede captar infrarrojo u otras bandas.',s:'Teledetección',u:'https://es.wikipedia.org/wiki/Teledetecci%C3%B3n',n:'N°03'},
+resolucion:{t:'Resolución espacial',d:'Superficie de terreno que representa cada píxel. A 0,3 m, cada píxel cubre 30 × 30 cm; a 10 m, una superficie de 10 × 10 m.',s:'Teledetección',n:'N°03'},
+nir:{t:'Infrarrojo cercano',d:'Luz invisible al ojo que la vegetación sana refleja con mucha intensidad. Por eso sirve para distinguir árboles y pasto de suelo desnudo o construido.',s:'Teledetección',n:'N°03'},
+banda:{t:'Banda espectral',d:'Rango de luz que registra el sensor: azul, verde, rojo, infrarrojo, entre otros. Combinar bandas permite distinguir tipos de cobertura.',s:'Teledetección',n:'N°03'},
+ndvi:{t:'NDVI',d:'Índice de vegetación de diferencia normalizada. Compara infrarrojo cercano y rojo, de −1 a 1. Bajo 0,1 suele ser suelo desnudo o construido; sobre 0,5, árboles o pasto regado.',s:'Esri Chile, workshop',u:'https://es.wikipedia.org/wiki/%C3%8Dndice_de_vegetaci%C3%B3n_de_diferencia_normalizada',n:'N°03'},
+geoportal:{t:'Geoportal',d:'Plataforma web para buscar, ver y descargar información geográfica. El del Sistema Nacional Espacial lo administra la FACh desde el Centro Espacial Nacional.',s:'FACh',n:'N°03'},
+livingatlas:{t:'ArcGIS Living Atlas',d:'Colección de mapas, imágenes y capas listas para usar dentro de ArcGIS, entre ellas World Imagery, un mosaico de imágenes de alta resolución.',s:'Esri',u:'https://livingatlas.arcgis.com/',n:'N°03'},
+sitma:{t:'SITMA',d:'Sistema de información territorial de la Municipalidad de Maipú, montado sobre ArcGIS Online, donde se publican las capas y visores municipales.',s:'Municipalidad de Maipú',n:'N°03'},
+agol:{t:'ArcGIS Online',d:'Plataforma de Esri en la nube para crear, compartir y analizar mapas y capas geográficas desde el navegador.',s:'Esri',n:'N°03'},
+sig:{t:'SIG (Sistema de Información Geográfica)',d:'Herramientas para capturar, analizar y representar datos con ubicación en el territorio. ArcGIS es uno de los más usados.',s:'',u:'https://es.wikipedia.org/wiki/Sistema_de_informaci%C3%B3n_geogr%C3%A1fica',n:'N°03'},
+dl:{t:'Aprendizaje profundo (deep learning)',d:'Técnica de inteligencia artificial que aprende a reconocer patrones a partir de muchos ejemplos. En imágenes, permite detectar automáticamente techos, árboles o vehículos.',s:'Esri Chile, workshop',n:'N°03'},
+cambios:{t:'Detección de cambios',d:'Comparación de dos imágenes del mismo lugar en fechas distintas para identificar qué apareció, desapareció o se transformó.',s:'Esri Chile, workshop',n:'N°03'},
+ppvg:{t:'Programa de Prevención de Violencias de Género (SernamEG)',d:'Programa del Servicio Nacional de la Mujer y la Equidad de Género que sensibiliza, forma y acompaña a organizaciones sociales y educativas para prevenir las violencias de género en sus comunidades.',s:'SernamEG',n:'N°01'},
+slep:{t:'SLEP',d:'Servicio Local de Educación Pública. Con la Nueva Educación Pública (Ley 21.040), los establecimientos públicos dejan de depender del municipio y pasan a estos servicios. Los de Maipú dependen del SLEP Santa Corina.',s:'Ley 21.040',n:'N°02'},
+prepara2:{t:'PrePARA2 (SENDA)',d:'Programa de SENDA para establecimientos educacionales que focaliza la prevención del consumo de alcohol y drogas, con herramientas para la comunidad escolar e intervención grupal e individual con estudiantes en riesgo.',s:'SENDA',n:'N°02'},
+continuo:{t:'Continuo Preventivo (SENDA)',d:'Oferta universal de SENDA para establecimientos educacionales: material y módulos socioemocionales por nivel, a la que los colegios ingresan por demanda espontánea.',s:'SENDA',n:'N°02'},
+rastervector:{t:'Raster y vector',d:'El raster representa el territorio en píxeles, como una foto. El vector lo representa en puntos, líneas y polígonos que se pueden medir y cruzar con otras capas.',s:'SIG',n:'N°03'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* barras */
+const bars=(el,rows,max,unit)=>{el.innerHTML=rows.map(r=>`<div class="r"><span>${esc(r[0])}</span><span class="t"><i class="${r[2]||''}" style="width:${(r[1]/max*100).toFixed(1)}%"></i></span><span class="v">${String(r[1]).replace('.',',')}${unit}</span></div>`).join('')};
+bars($('#hb-first'),[['Amigos del barrio',48.7,'m'],['Familiares',19.9],['Solos',19.4],['Banda organizada',3]],50,'%');
+bars($('#hb-ace'),[['Chile',38,'m'],['Inglaterra y Gales',11]],40,'%');
+bars($('#hb-tuvoz'),[['Talleres en aula · Oxford Maipú',120,'m'],['Proceso formativo · ESAM',16],['CCEE · Complejo Educacional Maipú',8],['CCEE · CEMAR',7],['CCEE · Carolina Llona',6],['CCEE · Diego Portales',5],['CCEE · Sofía Infante Hurtado',5],['CCEE · San Juan Diego de Guadalupe',4],['CCEE · Oxford Maipú',3]],120,'');
+const PR=['SENDA','Lazos','Tu Voz','Comunidad Crece','SernamEG'];
+const EE=[["CEMAR", "Part. subv.", [0, 1, 2]], ["Colegio Anglo Maipú", "Part. subv.", [0, 1]], ["Colegio Carolina Llona", "Part. subv.", [1, 2]], ["Colegio Poeta Rubén Darío", "Part. subv.", [0, 4]], ["Colegio Polivalente Diego Portales", "Part. subv.", [0, 2]], ["Colegio Redentor", "Part. subv.", [0, 1]], ["Colegio San Andrés El Bosque", "Part. subv.", [1, 3]], ["Colegio San Francisco de Sales", "Part. subv.", [0, 3]], ["Colegio Sofía Infante Hurtado", "Part. subv.", [1, 2]], ["Colegio de la Providencia", "Part. subv.", [0, 1]], ["Complejo Educacional Maipú (CEM)", "Part. subv.", [1, 2]], ["Escuela General San Martín", "SLEP", [0, 1]], ["Escuela Tomás Vargas y Arcaya", "SLEP", [0, 1]], ["Liceo Santiago Bueras y Avaria", "SLEP", [0, 1]], ["Lincoln College", "Part. subv.", [0, 1]], ["San Juan Diego de Guadalupe", "Part. subv.", [0, 2]], ["Boston College Maipú", "Part. subv.", [0]], ["Centro Educacional San Andrés", "s/i", [1]], ["Colegio Alberto Widmer", "Part. subv.", [1]], ["Colegio Alicante del Rosal", "Part. subv.", [0]], ["Colegio Especial Andalué", "s/i", [1]], ["Colegio Jacques Cousteau", "Part. subv.", [1]], ["Colegio Oxford Maipú", "Part. subv.", [2]], ["Colegio Polivalente Patricio Mekis", "Part. subv.", [2]], ["Ellen College", "Part. subv.", [1]], ["Escuela Básica Los Alerces", "SLEP", [0]], ["Escuela Básica San Luis", "s/i", [1]], ["Escuela Franz Liszt", "Part. subv.", [1]], ["Escuela León Humberto Valenzuela", "SLEP", [4]], ["Escuela Reina de Suecia", "s/i", [1]], ["Instituto Américas", "s/i", [1]], ["King Edwards School I", "Part. subv.", [0]], ["Liceo Amador Neghme", "s/i", [1]], ["Liceo El Llano", "SLEP", [0]], ["Liceo Hannover", "s/i", [1]], ["Liceo Maipú de las Artes y Tecnología", "SLEP", [4]], ["Liceo Reino de Dinamarca", "SLEP", [0]], ["Nuestra Señora del Carmen", "Part. subv.", [1]], ["Terraustral del Sol", "Part. subv.", [1]]];
+bars($('#hb-prog'),PR.map((p,i)=>[p,EE.filter(r=>r[2].includes(i)).length,i===1?'m':'']),25,'');
+$('#t-ee').innerHTML='<thead><tr><th>Establecimiento</th><th>Dependencia</th>'+PR.map(p=>`<th>${p}</th>`).join('')+'</tr></thead><tbody>'+EE.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td>${PR.map((p,i)=>`<td class="c">${r[2].includes(i)?'●':''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+const cead=[[2018,4.9],[2019,4.3],[2020,2.8,'p'],[2021,2.4,'p'],[2022,3.9],[2023,4.3],[2024,4.6],[2025,4.8],[2026,5.4,'m']];
+$('#cols-cead').innerHTML=cead.map(r=>`<div><em>${String(r[1]).replace('.',',')}</em><i class="${r[2]||''}" style="height:${r[1]/5.4*100}%"></i><small>${r[0]}</small></div>`).join('');
+
+/* conceptos por número y cabecera impresa */
+['n01','n02','n03'].forEach(id=>{const v=$('#v-'+id);const ks=[...new Set([...v.querySelectorAll('dfn[data-k]')].map(d=>d.dataset.k))];v.querySelector('.cpts').innerHTML='<h2>Conceptos clave de este número</h2><dl>'+ks.map(k=>`<div><dt>${esc(G[k].t)}</dt><dd>${esc(G[k].d)}</dd></div>`).join('')+'</dl>';const h=v.querySelector('.hmain'),pb=document.createElement('div');pb.className='pband';pb.innerHTML=`<div class="pb-top"><div class="pb-logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="20" width="7" height="14" rx="1.5" fill="#31ccec"/><rect x="14" y="11" width="7" height="23" rx="1.5" fill="#ffb71b"/><rect x="26" y="2" width="7" height="32" rx="1.5" fill="#e60380"/></svg><div><div class="pb-name">OBSERVA</div><div class="pb-sub">Repositorio técnico del Depto. de Análisis y Gestión de Proyectos · DIPRESEC Maipú</div></div></div><div class="pb-meta"><div class="pb-n">${esc(h.querySelector('.chip').textContent.toUpperCase())}</div>${[...h.querySelectorAll('.meta span')].map(s=>'<div>'+s.innerHTML+'</div>').join('')}</div></div><h1>${esc(h.querySelector('h1').textContent)}</h1>`;v.prepend(pb)});
+addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+
+/* índices de sección */
+$$('.idx').forEach(ix=>{const v=$('#v-'+ix.dataset.for);ix.innerHTML=[...v.querySelectorAll('.sec>h2')].map((h,i)=>`<button type="button" data-i="${i}">${esc(h.textContent.replace(/^(\d\d)/,'$1 · '))}</button>`).join('');ix.addEventListener('click',e=>{const b=e.target.closest('button');if(b)v.querySelectorAll('.sec>h2')[b.dataset.i].scrollIntoView({behavior:'smooth'})})});
+
+/* rutas */
+const views=['inicio','n01','n02','n03','glosario'];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'inicio';views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));closePop();window.scrollTo(0,0);if(v==='n03')drawSim()};
+
+/* tarjeta de definición */
+const pop=$('#pop');let pinned=false,hideT;
+const openPop=(d,pin)=>{const g=G[d.dataset.k];if(!g)return;clearTimeout(hideT);pinned=pin;$('#pop-t').textContent=g.t;$('#pop-d').textContent=g.d;const s=$('#pop-s');s.textContent='';if(g.s||g.n)s.append((g.s?'Fuente: '+g.s:'')+(g.n?(g.s?' · ':'')+g.n:''));if(g.u){const a=document.createElement('a');a.href=g.u;a.target='_blank';a.rel='noopener';a.textContent=' Leer más';s.append(a)}pop.classList.add('on');const r=d.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let top=r.bottom+8;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-8);pop.style.top=top+'px';pop.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+'px'};
+function closePop(){pop.classList.remove('on');pinned=false}
+$$('dfn[data-k]').forEach(d=>{d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-haspopup','dialog');d.title='Ver definición'});
+document.addEventListener('click',e=>{const d=e.target.closest('dfn[data-k]');if(d){openPop(d,true);return}if(e.target.closest('#pop button')||!e.target.closest('#pop'))closePop()});
+document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('dfn[data-k]');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(d,true)}if(e.key==='Escape')closePop()});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.addEventListener('mouseover',e=>{const d=e.target.closest('dfn[data-k]');if(d&&!pinned)openPop(d,false);else if(!pinned&&!e.target.closest('#pop')){clearTimeout(hideT);hideT=setTimeout(()=>{if(!pinned)closePop()},350)}})}
+
+/* glosario */
+const glRender=q=>{q=(q||'').toLowerCase();const ks=Object.keys(G).filter(k=>k!=='observa').sort((a,b)=>G[a].t.localeCompare(G[b].t,'es'));const out=ks.filter(k=>(G[k].t+' '+G[k].d).toLowerCase().includes(q));$('#gl').innerHTML=out.length?out.map(k=>{const g=G[k];return`<div><h4>${esc(g.t)}</h4><p>${esc(g.d)}</p><p class="s">${esc([g.s,g.n].filter(Boolean).join(' · '))}${g.u?` · <a href="${esc(g.u)}" target="_blank" rel="noopener">Leer más</a>`:''}</p></div>`}).join(''):'<p>No hay conceptos con ese término.</p>'};
+glRender('');$('#q').addEventListener('input',e=>glRender(e.target.value));
+
+/* simulador de resolución */
+const RES=[[30,'Landsat · 30 m','Cada píxel cubre 30 × 30 m: solo se distinguen manchas grandes, como "área verde" o "área construida". Útil para cambios de largo plazo a escala comunal. Gratuita.'],[10,'Sentinel-2 · 10 m','Se intuyen la calle, la cancha y el sitio eriazo, pero no casas ni autos. Suficiente para NDVI en áreas grandes. Gratuita.'],[1,'Alta · 1 m','Se reconocen casas, árboles y la forma del eriazo. El auto es apenas un punto.'],[0.3,'Muy alta · 0,3 m','Se distinguen el auto, las copas de los árboles y los techos uno a uno. Es la resolución de WorldView-3 mostrada en el workshop; de pago o por convenio.']];
+let cur=1;const seg=$('#seg-res');seg.innerHTML=RES.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${r[1]}</button>`).join('');
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;$$('#seg-res button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSim()});
+const col=(x,y)=>{
+if(y>34&&y<46){if(x>50&&x<54.5&&y>37&&y<39)return[200,30,60];return y<35.5||y>44.5?[200,200,195]:[90,92,100]}
+const tr=[[8,32],[22,32],[36,32],[64,32],[78,32],[92,32],[106,32],[30,49],[70,49]];for(const t of tr){if((x-t[0])**2+(y-t[1])**2<9)return[40,120,50]}
+if(y<=34){if(y>4&&y<28){const i=Math.floor(x/15),lx=x-i*15;if(lx>2&&lx<13)return i%3===0?[170,70,50]:i%3===1?[150,150,155]:[190,110,70]}return[120,160,90]}
+if(x>5&&x<45&&y>52&&y<76){if(Math.abs(x-25)<.3||Math.abs(y-52.5)<.3||Math.abs(y-75.5)<.3)return[240,240,240];return[60,150,70]}
+if(x>78&&x<118&&y>50&&y<78){if((x-95)**2+(y-64)**2<6)return[120,110,100];return[205,180,135]}
+return[150,170,110]};
+const cv=$('#cv'),ctx=cv.getContext('2d');
+function drawSim(){if(!$('#v-n03').classList.contains('on'))return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const c=RES[cur][0],sx=cv.width/120,n=Math.max(1,Math.min(6,Math.round(c/0.5)));for(let y=0;y<80;y+=c)for(let x=0;x<120;x+=c){let r=0,g=0,b=0,k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=col(x+(i+.5)*c/n,y+(j+.5)*c/n);r+=p[0];g+=p[1];b+=p[2];k++}ctx.fillStyle=`rgb(${r/k|0},${g/k|0},${b/k|0})`;ctx.fillRect(Math.floor(x*sx),Math.floor(y*sx),Math.ceil(c*sx)+1,Math.ceil(c*sx)+1)}$('#res-txt').textContent=RES[cur][2]}
+const ro=new ResizeObserver(()=>drawSim());ro.observe(cv);
+const paint=(cvs,c)=>{const x2=cvs.getContext('2d'),sx=cvs.width/120,n=Math.max(1,Math.min(6,Math.round(c/0.5)));for(let y=0;y<80;y+=c)for(let x=0;x<120;x+=c){let r=0,g=0,b=0,k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const p=col(x+(i+.5)*c/n,y+(j+.5)*c/n);r+=p[0];g+=p[1];b+=p[2];k++}x2.fillStyle=`rgb(${r/k|0},${g/k|0},${b/k|0})`;x2.fillRect(Math.floor(x*sx),Math.floor(y*sx),Math.ceil(c*sx)+1,Math.ceil(c*sx)+1)}};
+$('#sim4').innerHTML=RES.map(r=>`<figure><canvas width="600" height="400"></canvas><figcaption><b>${esc(r[1])}</b><span class="np"> ${esc(r[2])}</span></figcaption></figure>`).join('');
+$$('#sim4 canvas').forEach((c,i)=>paint(c,RES[i][0]));
+
+if(!/claude/.test(location.hostname))$$('.dl').forEach(a=>a.classList.add('on'));
+addEventListener('hashchange',route);addEventListener('scroll',()=>{if(!pinned)closePop()},{passive:true});route();
+}
+</script>
+</body>
+</html>
